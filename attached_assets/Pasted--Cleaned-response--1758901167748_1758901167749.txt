@@ -1,0 +1,26 @@
+ Cleaned response: "Привет, Михаил! У меня все хорошо, спасибо, что спросили! Готов помочь тебе с оптовыми продажами BOOOMERANGS. Что ты хочешь сделать сегодня?"
+💼 Wholesale AI response completed: 140 chars
+🔊 Generating Russian TTS for wholesale AI response...
+🎤 Генерация TTS для текста: Привет, Михаил! У меня все хорошо, спасибо, что сп...
+❌ Ошибка генерации TTS: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent: [400 Bad Request] The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+    at handleResponseNotOk (file:///home/runner/workspace/node_modules/@google/generative-ai/dist/index.mjs:432:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async makeRequest (file:///home/runner/workspace/node_modules/@google/generative-ai/dist/index.mjs:401:9)
+    at async generateContent (file:///home/runner/workspace/node_modules/@google/generative-ai/dist/index.mjs:865:22)
+    at async generateSpeech (/home/runner/workspace/server/utils/gemini-tts.ts:29:22)
+    at async callWholesaleAI (/home/runner/workspace/server/routes.ts:12839:31)
+    at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:760:15) {
+  status: 400,
+  statusText: 'Bad Request',
+  errorDetails: undefined
+}
+🔄 Пробуем упрощенный TTS...
+❌ TTS generation failed: Error: Не удалось сгенерировать речь: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent: [400 Bad Request] The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-2.5-flash-preview-tts accepts the following combination of response modalities:
+* AUDIO
+
+    at generateSpeech (/home/runner/workspace/server/utils/gemini-tts.ts:117:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async callWholesaleAI (/home/runner/workspace/server/routes.ts:12839:31)
+    at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:760:15)

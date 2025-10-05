@@ -1,0 +1,19 @@
+🎤 Генерация TTS для текста: Привет! Чем я могу помочь тебе сегодня в работе с ...
+❌ Ошибка генерации TTS: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
+    at handleResponseNotOk (file:///home/runner/workspace/node_modules/@google/generative-ai/dist/index.mjs:432:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async makeRequest (file:///home/runner/workspace/node_modules/@google/generative-ai/dist/index.mjs:401:9)
+    at async generateContent (file:///home/runner/workspace/node_modules/@google/generative-ai/dist/index.mjs:865:22)
+    at async generateSpeech (/home/runner/workspace/server/utils/gemini-tts.ts:29:22)
+    at async callWholesaleAI (/home/runner/workspace/server/routes.ts:12839:31)
+    at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:760:15) {
+  status: 429,
+  statusText: 'Too Many Requests',
+  errorDetails: undefined
+}
+🔄 Пробуем упрощенный TTS...
+❌ TTS generation failed: Error: Не удалось сгенерировать речь: Error: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent: [429 Too Many Requests] You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.
+    at generateSpeech (/home/runner/workspace/server/utils/gemini-tts.ts:117:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async callWholesaleAI (/home/runner/workspace/server/routes.ts:12839:31)
+    at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:760:15)

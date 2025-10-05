@@ -1,0 +1,16 @@
+Ключевая проблема: цикл for-await прерывается на functionCall, но выполнение функции не происходит
+Решение: while loop для управления стримингом с in-loop выполнением функций
+Нужно:
+    Обнаружить functionCall внутри итерации
+    Немедленно вызвать VK/Google search
+    Отправить functionResponse обратно в Gemini через новый streaming запрос
+    Продолжить consuming chunks без break
+    Сохранить состояние TTS буфера и WebSocket broadcast
+
+План действий:
+
+Рефакторить wholesale chat handler для streaming loop с in-loop tool dispatch
+Создать абстракцию для tool execution (VK search, web search)
+Проверить TTS/websocket flows
+
+Отправляем запрос в Gemini API для wholesale с Function Calling... 💼 Wholesale AI error: ApiError: {"error":{"message":"{\n "error": {\n "code": 400,\n "message": "Tool use with function calling is unsupported",\n "status": "INVALID_ARGUMENT"\n }\n}\n","code":400,"status":"Bad Request"}} at throwErrorIfNotOK (/home/runner/workspace/node_modules/@google/genai/src/_api_client.ts:760:24) at process.processTicksAndRejections (node:internal/process/task_queues:95:5) at async (/home/runner/workspace/node_modules/@google/genai/src/_api_client.ts:512:9) at async Models.Models.generateContentStream (/home/runner/workspace/node_modules/@google/genai/src/models.ts:204:14) at async callWholesaleAI (/home/runner/workspace/server/routes.ts:13376:30) at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:894:15) { status: 400 } 💼 Error stack: ApiError: {"error":{"message":"{\n "error": {\n "code": 400,\n "message": "Tool use with function calling is unsupported",\n "status": "INVALID_ARGUMENT"\n }\n}\n","code":400,"status":"Bad Request"}} at throwErrorIfNotOK (/home/runner/workspace/node_modules/@google/genai/src/_api_client.ts:760:24) at process.processTicksAndRejections (node:internal/process/task_queues:95:5) at async (/home/runner/workspace/node_modules/@google/genai/src/_api_client.ts:512:9) at async Models.Models.generateContentStream (/home/runner/workspace/node_modules/@google/genai/src/models.ts:204:14) at async callWholesaleAI (/home/runner/workspace/server/routes.ts:13376:30) at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:894:15) 💼 Error message updated for existing message ID: 545515b8-82b5-4c11-a580-980381dbbbb5

@@ -1,0 +1,149 @@
+📊 ПОЛНЫЙ АРХИТЕКТУРНЫЙ АНАЛИЗ ПРИЛОЖЕНИЯ BOOOMERANGS
+🏗️ 1. АРХИТЕКТУРА ЧАТОВ И ИЗОЛЯЦИЯ ДАННЫХ
+
+Система 4 изолированных чатов:
+
+    ✅ Общий чат (зелёный) - для всех сотрудников
+    ✅ Личный чат (красный) - приватный AI помощник для каждого пользователя
+    ✅ Арт-цех (фиолетовый) - для дизайнеров
+    ✅ Оптовый отдел (оранжевый) - для менеджеров с VK и wholesale интеграциями
+
+Роутинг:
+
+    /chat, / → Общий чат
+    /private, /chat/private → Личный AI
+    /design, /chat/design → Арт-цех
+    /wholesale, /chat/wholesale, /dashboard/wholesale → Оптовый отдел
+
+Изоляция кэша:
+
+getCacheUserKey(chatType, currentUserId, targetUserId):
+  - general → undefined (общий для всех)
+  - private → targetUserId (изолирован по целевому пользователю)
+  - design/wholesale → currentUserId (изолирован по текущему пользователю)
+
+
+🔗 2. VK API ИНТЕГРАЦИЯ
+
+VKService (server/services/VKService.ts):
+
+    ✅ Поиск групп через groups.search
+    ✅ Resolving screen names (durov → id1)
+    ✅ Валидация токенов
+    ✅ API версия: 5.199
+
+Шифрование токенов:
+
+    Алгоритм: AES-256-GCM
+    Ключ из VK_ENCRYPTION_KEY env
+    Формат: iv:authTag:encryptedData
+    Обратная совместимость со старым AES-256-CBC
+
+Процесс Resolving VK ссылок:
+
+    AI отправляет список магазинов с VK ссылками
+    Пользователь кликает на магазин
+    openVkContactByLink извлекает ID или screen_name
+    Если screen_name → запрос на /api/vk/resolve
+    VKService.resolveScreenName → получает {id, type}
+    Открывается модальное окно с чатом
+
+🏪 3. СИСТЕМА КЛИКАБЕЛЬНЫХ МАГАЗИНОВ
+
+Компонент ClickableShops (client/src/components/chat/clickable-shops.tsx):
+
+Парсинг AI ответов:
+
+    ✅ Находит bullet points: •, -, *, эмодзи, цифры
+    ✅ Паттерн 1: "Магазин (3500)" → название + подписчики
+    ✅ Паттерн 2: "SHANTELLE - Женская одежда" → название + описание
+    ✅ Паттерн 3: "Магазин модной одежды" → простое название
+
+Извлечение VK ссылок:
+
+findVkLinkForShopLine(content, shopStartIndex, shopEndIndex):
+  1. Ищет ссылку на той же строке
+  2. Проверяет 2 строки ДО магазина
+  3. Проверяет 2 строки ПОСЛЕ магазина
+  4. Fallback: первая ссылка в сообщении
+
+Состояние кликов:
+
+    Хранится в localStorage → ключ clickedShops
+    Нормализация ссылок для единообразия
+    Серые кнопки = уже связывались
+    Зелёные кнопки = новые магазины
+
+📦 4. WHOLESALE ИНТЕГРАЦИЯ
+
+WholesaleAnalysisService (server/services/WholesaleAnalysisService.ts):
+
+Основные функции:
+
+    ✅ searchProducts(query, limit) → поиск товаров через WooCommerce API
+    ✅ getProductsByCategory(categoryName) → товары по категории
+    ✅ analyzeProductsForClient(clientInfo) → умный анализ для клиента
+
+Формат ProductInfo:
+
+{
+  name: string,
+  price: string,
+  availability: string,
+  category: string,
+  sizes?: SizeInfo[],  // размеры с остатками
+  colors?: string[],
+  materials?: string[],
+  imageUrl?: string,
+  discountPrice?: string
+}
+
+Умный анализ:
+
+    Извлекает ключевые слова из переписки
+    30% вероятность добавления акционных товаров
+    Анализ упоминаний цен/скидок
+    Оптимизация: детальные запросы только для первых 5 товаров
+
+WooCommerceAPIService:
+
+    REST API аутентификация через consumer_key/consumer_secret
+    Кэширование продуктов и категорий
+    Обработка ошибок 401/403/429
+
+🔄 5. ПОТОК ДАННЫХ ПРИ КЛИКЕ НА МАГАЗИН
+
+Полная цепочка:
+
+1. AI генерирует ответ с магазинами
+   ↓
+2. MessageList рендерит с ClickableShops
+   ↓
+3. Пользователь кликает на магазин
+   ↓
+4. ClickableShops вызывает findVkLinkForShopLine
+   ↓
+5. Извлекается VK ссылка для магазина
+   ↓
+6. Вызывается openVkContactByLink
+   ↓
+7. Парсинг vkLink → извлечение ID/screen_name
+   ↓
+8. Если числовой ID (id12345):
+   → сразу открывается VkContactModal
+
+9. Если screen_name (durov):
+   → запрос POST /api/vk/resolve
+   → VKService.resolveScreenName
+   → VK API: utils.resolveScreenName
+   → получение {id, type}
+   → открытие VkContactModal
+   ↓
+10. VkContactModal загружает:
+    - Контактные данные GET /api/vk/contacts/:vkUserId
+    - История сообщений (входит в контактные данные)
+    - Шаблоны сообщений GET /api/vk/templates/:userId
+    ↓
+11. WebSocket подключение для real-time обновлений
+    ↓
+12. Отображение чата с возможностью отправки

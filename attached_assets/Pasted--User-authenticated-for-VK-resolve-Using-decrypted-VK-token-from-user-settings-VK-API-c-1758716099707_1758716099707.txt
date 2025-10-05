@@ -1,0 +1,78 @@
+✅ User authenticated for VK resolve: Миша
+🔓 Using decrypted VK token from user settings
+🌐 VK API call: utils.resolveScreenName for screen_name: culturestreetshop
+🔍 VK resolve result for culturestreetshop: {
+  type: 'group',
+  object_id: 140372902,
+  full_response: { object_id: 140372902, type: 'group' }
+}
+✅ Resolved culturestreetshop to group ID: 140372902 → converted to -140372902
+12:14:38 PM [express] POST /api/vk/resolve 200 in 4515ms :: {"ok":true,"id":-140372902,"type":"group"…
+🔍 Contact -140372902 not found in database, fetching from VK API...
+📋 Found object type in cache: -140372902 is group
+🌐 Fetching VK group/page data: -140372902
+✅ VK group data fetched: Культура Уличной Одежды (@culturestreetshop)
+📨 Loading message history for new contact: -140372902
+✅ Found 4 messages for new contact -140372902
+Error loading message history: TypeError: value.toISOString is not a function
+    at PgTimestamp.mapToDriverValue (/home/runner/workspace/node_modules/src/pg-core/columns/timestamp.ts:66:16)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:223:69)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:170:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:174:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:124:23)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at SQL.toQuery (/home/runner/workspace/node_modules/src/sql/sql.ts:123:17)
+    at PgDialect.sqlToQuery (/home/runner/workspace/node_modules/src/pg-core/dialect.ts:591:14)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:405:19)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise._prepare (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:400:17)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:422:16)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise.execute (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:421:17)
+    at QueryPromise.then (/home/runner/workspace/node_modules/src/query-promise.ts:31:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+12:14:39 PM [express] GET /api/vk/contacts/-140372902 200 in 930ms :: {"id":"vk:-140372902","vkUserId…
+📨 Starting message sync for VK user -140372902 by user Миша
+🔑 Using VK token from environment
+🌐 Fetching message history from VK API for user -140372902...
+📨 Found 4 messages in VK API for user -140372902
+👤 Creating new VK contact for user -140372902...
+🔍 Выполняю Long Poll запрос...
+✅ Message sync completed: 4 new messages synced for VK user -140372902
+12:14:43 PM [express] POST /api/vk/contacts/-140372902/sync-messages 200 in 3471ms :: {"success":true…
+🔍 Contact -140372902 not found in database, fetching from VK API...
+📋 Found object type in cache: -140372902 is group
+🌐 Fetching VK group/page data: -140372902
+✅ VK group data fetched: Культура Уличной Одежды (@culturestreetshop)
+📨 Loading message history for new contact: -140372902
+✅ Found 4 messages for new contact -140372902
+Error loading message history: TypeError: value.toISOString is not a function
+    at PgTimestamp.mapToDriverValue (/home/runner/workspace/node_modules/src/pg-core/columns/timestamp.ts:66:16)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:223:69)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:170:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:174:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:124:23)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at SQL.toQuery (/home/runner/workspace/node_modules/src/sql/sql.ts:123:17)
+    at PgDialect.sqlToQuery (/home/runner/workspace/node_modules/src/pg-core/dialect.ts:591:14)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:405:19)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise._prepare (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:400:17)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:422:16)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise.execute (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:421:17)
+    at QueryPromise.then (/home/runner/workspace/node_modules/src/query-promise.ts:31:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+12:14:44 PM [express] GET /api/vk/contacts/-140372902 200 in 905ms :: {"id":"vk:-140372902","vkUserId…

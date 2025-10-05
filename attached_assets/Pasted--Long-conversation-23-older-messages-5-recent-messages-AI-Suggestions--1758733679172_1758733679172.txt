@@ -1,0 +1,368 @@
+ Long conversation: 23 older messages + 5 recent messages
+🔍 AI Suggestions: Анализирую клиента в интернете - "Мультибрендовый | Донецк"
+✅ AI Suggestions: Найдена информация о клиенте в интернете (2660 символов)
+🔍 AI Suggestions: Ищу реальную VK группу для "Мультибрендовый | Донецк"
+✅ VKService: Token is valid and has appropriate permissions
+✅ VKService: Service created successfully
+🔍 VKService: Searching groups for "Мультибрендовый | Донецк"
+✅ VKService: Found 5 groups
+✅ VKService: Best match for "Мультибрендовый | Донецк": https://vk.com/multibrand_don
+✅ AI Suggestions: Найдена VK группа клиента: https://vk.com/multibrand_don
+🏬 AI Suggestions: Анализирую товары склада для клиента...
+🔗 Тестируем подключение к оптовому сайту...
+🔗 Тестируем подключение к WooCommerce API...
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=1&page=1&status=publish
+🔍 Выполняю Long Poll запрос...
+✅ WooCommerce API ответ получен, 1 элементов
+✅ WholesaleAnalysisService: Успешно подключен к WooCommerce API
+🎯 УМНЫЙ АНАЛИЗ товаров для клиента: Мультибрендовый | Донецк
+📝 Контекст переписки: присутствует (1785 символов)
+🎯 Умный анализ переписки извлек ключевые слова: футболки, брюки, худи, свитшот, носки, сумки, аксессуары, размеры
+🎯 Клиент интересуется ценами - добавляем акционные товары
+🛍️ Ищем акционные товары (лимит: 3)
+🔍 WholesaleAnalysisService: Поиск товаров по запросу "распродажа"
+🚀 Начинаем умный поиск товаров по запросу: "распродажа"
+🔍 Умный поиск товаров: "распродажа"
+🔍 Парсинг запроса "распродажа": {
+  mainCategory: undefined,
+  subCategory: 'распродажа',
+  cleanedQuery: 'распродажа',
+  meaningfulWords: 'распродажа'
+}
+🎯 Разбор запроса: {
+  mainCategory: undefined,
+  subCategory: 'распродажа',
+  cleanedQuery: 'распродажа'
+}
+🔍 Ищем категории по термину "распродажа" (подкатегория)
+🔍 Поиск категорий по имени: "распродажа"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 2
+   - Распродажа (ID: 309, parent: 0)
+   - Распродажа (ID: 346, parent: 293)
+✅ Найдено категорий: 2 для термина "распродажа"
+📦 Получение товаров для категорий: [309, 346]
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=2&page=1&status=publish&category=309
+✅ WooCommerce API ответ получен, 2 элементов
+   - Категория 309: найдено 2 товаров
+✅ Общее количество найденных товаров: 2
+✅ Добавлено 2 товаров из подкатегория
+🎯 Итого найдено товаров через категории: 2
+✅ Найдено товаров через категории: 2
+✅ Умный поиск нашёл 2 товаров
+🔍 Получаем детальную информацию о товаре 31317
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31317
+✅ WooCommerce API ответ получен, 1 элементов
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31317/variations
+✅ WooCommerce API ответ получен, 7 элементов
+🔍 Получаем детальную информацию о товаре 30636
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/30636
+✅ WooCommerce API ответ получен, 1 элементов
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/30636/variations
+✅ WooCommerce API ответ получен, 8 элементов
+✅ Найдено 2 реальных товаров через синхронизацию: [
+  'Брюки BMGBRAND "Sport" RFT 101 (Черный)',
+  'Футболка BMGBRAND Тетрис (Вери Пери)'
+]
+✅ Найдено 2 товаров по запросу "распродажа"
+🔍 WholesaleAnalysisService: Поиск товаров по запросу "скидка"
+🚀 Начинаем умный поиск товаров по запросу: "скидка"
+🔍 Умный поиск товаров: "скидка"
+🔍 Парсинг запроса "скидка": {
+  mainCategory: undefined,
+  subCategory: 'скидка',
+  cleanedQuery: 'скидка',
+  meaningfulWords: 'скидка'
+}
+🎯 Разбор запроса: {
+  mainCategory: undefined,
+  subCategory: 'скидка',
+  cleanedQuery: 'скидка'
+}
+🔍 Ищем категории по термину "скидка" (подкатегория)
+🔍 Поиск категорий по имени: "скидка"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 0
+⚠️ Категории не найдены для термина "скидка" (подкатегория)
+🔍 Ищем категории по термину "скидка" (очищенный запрос)
+🔍 Поиск категорий по имени: "скидка"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 0
+⚠️ Категории не найдены для термина "скидка" (очищенный запрос)
+🎯 Итого найдено товаров через категории: 0
+🔄 Поиск по категориям не дал результатов, используем текстовый поиск...
+🔤 Текстовый поиск: "скидка"
+🔍 Нормализованные термины: [скидка, скидк]
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=2&page=1&status=publish&search=%D1%81%D0%BA%D0%B8%D0%B4%D0%BA%D0%B0
+✅ WooCommerce API ответ получен, 0 элементов
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=2&page=1&status=publish&search=%D1%81%D0%BA%D0%B8%D0%B4%D0%BA
+✅ WooCommerce API ответ получен, 0 элементов
+🔄 Поиск по исходному запросу как last fallback...
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=2&page=1&status=publish&search=%D1%81%D0%BA%D0%B8%D0%B4%D0%BA%D0%B0
+✅ WooCommerce API ответ получен, 0 элементов
+✅ Найдено товаров через текстовый поиск: 0
+⚠️ Умный поиск не нашёл товары по запросу: скидка
+✅ Найдено 0 товаров по запросу "скидка"
+🔍 WholesaleAnalysisService: Поиск товаров по запросу "популярные"
+🚀 Начинаем умный поиск товаров по запросу: "популярные"
+🔍 Умный поиск товаров: "популярные"
+🔍 Парсинг запроса "популярные": {
+  mainCategory: undefined,
+  subCategory: 'популярные',
+  cleanedQuery: 'популярные',
+  meaningfulWords: 'популярные'
+}
+🎯 Разбор запроса: {
+  mainCategory: undefined,
+  subCategory: 'популярные',
+  cleanedQuery: 'популярные'
+}
+🔍 Ищем категории по термину "популярные" (подкатегория)
+🔍 Поиск категорий по имени: "популярные"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 0
+⚠️ Категории не найдены для термина "популярные" (подкатегория)
+🔍 Ищем категории по термину "популярные" (очищенный запрос)
+🔍 Поиск категорий по имени: "популярные"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 0
+⚠️ Категории не найдены для термина "популярные" (очищенный запрос)
+🎯 Итого найдено товаров через категории: 0
+🔄 Поиск по категориям не дал результатов, используем текстовый поиск...
+🔤 Текстовый поиск: "популярные"
+🔍 Нормализованные термины: [популярные, популярны]
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=1&page=1&status=publish&search=%D0%BF%D0%BE%D0%BF%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5
+✅ WooCommerce API ответ получен, 0 элементов
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=1&page=1&status=publish&search=%D0%BF%D0%BE%D0%BF%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B
+🔍 Выполняю Long Poll запрос...
+✅ WooCommerce API ответ получен, 0 элементов
+🔄 Поиск по исходному запросу как last fallback...
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=1&page=1&status=publish&search=%D0%BF%D0%BE%D0%BF%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5
+✅ WooCommerce API ответ получен, 0 элементов
+✅ Найдено товаров через текстовый поиск: 0
+⚠️ Умный поиск не нашёл товары по запросу: популярные
+✅ Найдено 0 товаров по запросу "популярные"
+🎉 Добавлено 2 акционных товаров
+🔍 WholesaleAnalysisService: Поиск товаров по запросу "брюки"
+🚀 Начинаем умный поиск товаров по запросу: "брюки"
+🔍 Умный поиск товаров: "брюки"
+🔍 Парсинг запроса "брюки": {
+  mainCategory: 'брюки',
+  subCategory: undefined,
+  cleanedQuery: 'брюки',
+  meaningfulWords: 'брюки'
+}
+🎯 Разбор запроса: {
+  mainCategory: 'брюки',
+  subCategory: undefined,
+  cleanedQuery: 'брюки'
+}
+🔍 Ищем категории по термину "брюки" (основная категория)
+🔍 Поиск категорий по имени: "брюки"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 1
+   - Брюки (ID: 291, parent: 0)
+✅ Найдено категорий: 1 для термина "брюки"
+📦 Получение товаров для категорий: [291]
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=4&page=1&status=publish&category=291
+✅ WooCommerce API ответ получен, 4 элементов
+   - Категория 291: найдено 4 товаров
+✅ Общее количество найденных товаров: 4
+✅ Добавлено 4 товаров из основная категория
+🎯 Итого найдено товаров через категории: 4
+✅ Найдено товаров через категории: 4
+✅ Умный поиск нашёл 4 товаров
+🔍 Получаем детальную информацию о товаре 31317
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31317
+✅ WooCommerce API ответ получен, 1 элементов
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31317/variations
+✅ WooCommerce API ответ получен, 7 элементов
+🔍 Получаем детальную информацию о товаре 30632
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/30632
+✅ WooCommerce API ответ получен, 1 элементов
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/30632/variations
+✅ WooCommerce API ответ получен, 7 элементов
+🔍 Получаем детальную информацию о товаре 30599
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/30599
+✅ WooCommerce API ответ получен, 1 элементов
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/30599/variations
+✅ WooCommerce API ответ получен, 7 элементов
+🔍 Получаем детальную информацию о товаре 30598
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/30598
+✅ WooCommerce API ответ получен, 1 элементов
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/30598/variations
+✅ WooCommerce API ответ получен, 7 элементов
+✅ Найдено 4 реальных товаров через синхронизацию: [
+  'Брюки BMGBRAND "Sport" RFT 101 (Черный)',
+  'Брюки  BMGBRAND  (Велюр) Черный'
+]
+✅ Найдено 4 товаров по запросу "брюки"
+🔍 WholesaleAnalysisService: Поиск товаров по запросу "носки"
+🚀 Начинаем умный поиск товаров по запросу: "носки"
+🔍 Умный поиск товаров: "носки"
+🔍 Парсинг запроса "носки": {
+  mainCategory: 'носки',
+  subCategory: undefined,
+  cleanedQuery: 'носки',
+  meaningfulWords: 'носки'
+}
+🎯 Разбор запроса: {
+  mainCategory: 'носки',
+  subCategory: undefined,
+  cleanedQuery: 'носки'
+}
+🔍 Ищем категории по термину "носки" (основная категория)
+🔍 Поиск категорий по имени: "носки"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 1
+   - Носки (ID: 293, parent: 0)
+✅ Найдено категорий: 1 для термина "носки"
+📦 Получение товаров для категорий: [293]
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=4&page=1&status=publish&category=293
+✅ WooCommerce API ответ получен, 4 элементов
+   - Категория 293: найдено 4 товаров
+✅ Общее количество найденных товаров: 4
+✅ Добавлено 4 товаров из основная категория
+🎯 Итого найдено товаров через категории: 4
+✅ Найдено товаров через категории: 4
+✅ Умный поиск нашёл 4 товаров
+🔍 Получаем детальную информацию о товаре 31429
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31429
+✅ WooCommerce API ответ получен, 1 элементов
+🔍 Получаем детальную информацию о товаре 31422
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31422
+✅ WooCommerce API ответ получен, 1 элементов
+🔍 Получаем детальную информацию о товаре 31421
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31421
+✅ WooCommerce API ответ получен, 1 элементов
+🔍 Получаем детальную информацию о товаре 31406
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31406
+✅ WooCommerce API ответ получен, 1 элементов
+✅ Найдено 4 реальных товаров через синхронизацию: [
+  'Носки BOOOMERANGS (Дед G162) Черный 34-39',
+  '&Носки BOOOMERANGS (Макфа) G0186 Желтый (34-39)'
+]
+✅ Найдено 4 товаров по запросу "носки"
+🔍 WholesaleAnalysisService: Поиск товаров по запросу "премиум"
+🚀 Начинаем умный поиск товаров по запросу: "премиум"
+🔍 Умный поиск товаров: "премиум"
+🔍 Парсинг запроса "премиум": {
+  mainCategory: undefined,
+  subCategory: 'премиум',
+  cleanedQuery: 'премиум',
+  meaningfulWords: 'премиум'
+}
+🎯 Разбор запроса: {
+  mainCategory: undefined,
+  subCategory: 'премиум',
+  cleanedQuery: 'премиум'
+}
+🔍 Ищем категории по термину "премиум" (подкатегория)
+🔍 Поиск категорий по имени: "премиум"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 0
+⚠️ Категории не найдены для термина "премиум" (подкатегория)
+🔍 Ищем категории по термину "премиум" (очищенный запрос)
+🔍 Поиск категорий по имени: "премиум"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+🔍 Выполняю Long Poll запрос...
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 0
+⚠️ Категории не найдены для термина "премиум" (очищенный запрос)
+🎯 Итого найдено товаров через категории: 0
+🔄 Поиск по категориям не дал результатов, используем текстовый поиск...
+🔤 Текстовый поиск: "премиум"
+🔍 Нормализованные термины: [премиум]
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=4&page=1&status=publish&search=%D0%BF%D1%80%D0%B5%D0%BC%D0%B8%D1%83%D0%BC
+✅ WooCommerce API ответ получен, 2 элементов
+✅ Найдено товаров через текстовый поиск: 2
+✅ Умный поиск нашёл 2 товаров
+🔍 Получаем детальную информацию о товаре 17283
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/17283
+✅ WooCommerce API ответ получен, 1 элементов
+🔍 Получаем детальную информацию о товаре 17246
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/17246
+✅ WooCommerce API ответ получен, 1 элементов
+✅ Найдено 2 реальных товаров через синхронизацию: [
+  'Кружка для сублимации, А-класс, премиум, белая, 330 мл, d=82 мм',
+  'Кружка БЕЛАЯ, сублимационная арт. B101AA ПРЕМИУМ'
+]
+✅ Найдено 2 товаров по запросу "премиум"
+🔍 WholesaleAnalysisService: Поиск товаров по запросу "футболки"
+🚀 Начинаем умный поиск товаров по запросу: "футболки"
+🔍 Умный поиск товаров: "футболки"
+🔍 Парсинг запроса "футболки": {
+  mainCategory: 'футболки',
+  subCategory: undefined,
+  cleanedQuery: 'футболки',
+  meaningfulWords: 'футболки'
+}
+🎯 Разбор запроса: {
+  mainCategory: 'футболки',
+  subCategory: undefined,
+  cleanedQuery: 'футболки'
+}
+🔍 Ищем категории по термину "футболки" (основная категория)
+🔍 Поиск категорий по имени: "футболки"
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/categories?per_page=100
+✅ WooCommerce API ответ получен, 30 элементов
+✅ Найдено категорий: 3
+   - Футболки (ID: 312, parent: 0)
+   - Футболки (ID: 218, parent: 0)
+   - Футболки Бланковые (ID: 219, parent: 0)
+✅ Найдено категорий: 3 для термина "футболки"
+📦 Получение товаров для категорий: [312, 218, 219]
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products?per_page=4&page=1&status=publish&category=312
+✅ WooCommerce API ответ получен, 4 элементов
+   - Категория 312: найдено 4 товаров
+✅ Общее количество найденных товаров: 4
+✅ Добавлено 4 товаров из основная категория
+🎯 Итого найдено товаров через категории: 4
+✅ Найдено товаров через категории: 4
+✅ Умный поиск нашёл 4 товаров
+🔍 Получаем детальную информацию о товаре 31417
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31417
+✅ WooCommerce API ответ получен, 1 элементов
+🔍 Получаем детальную информацию о товаре 31418
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31418
+✅ WooCommerce API ответ получен, 1 элементов
+🔍 Получаем детальную информацию о товаре 31419
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31419
+✅ WooCommerce API ответ получен, 1 элементов
+🔍 Получаем детальную информацию о товаре 31420
+🔗 WooCommerce API запрос: https://opt.booomerangs.ru/wp-json/wc/v3/products/31420
+✅ WooCommerce API ответ получен, 1 элементов
+✅ Найдено 4 реальных товаров через синхронизацию: [
+  'Футболка ВОЛОНТЕРЫ (Oversize UR) 2-х нитка Розовый',
+  'Футболка ВОЛОНТЕРЫ (Oversize UR) 2-х нитка Мятный'
+]
+✅ Найдено 4 товаров по запросу "футболки"
+📂 WholesaleAnalysisService: Анализ категории "Одежда"
+✅ Найдено 2 товаров в категории "Одежда"
+📂 WholesaleAnalysisService: Анализ категории "Аксессуары"
+✅ Найдено 2 товаров в категории "Аксессуары"
+📂 WholesaleAnalysisService: Анализ категории "Обувь"
+✅ Найдено 2 товаров в категории "Обувь"
+✅ УМНЫЙ АНАЛИЗ завершен для клиента Мультибрендовый | Донецк:
+   📊 Найдено 12 подходящих товаров
+   🎯 Ключевые слова: футболки, брюки, худи, свитшот, носки
+   🎉 Акционные товары: включены
+⭐ Получаем топ-3 популярных товаров
+✅ Найдено 2 популярных товаров
+✅ AI Suggestions: Анализ склада завершен
+💼 Building Wholesale AI context (user: fca49b45-0935-4fa9-8476-58038564efd7)
+💼 Wholesale context built: 0 summaries, 29 recent messages, 16369 chars
+🧠 Loading brand knowledge from database...
+🔄 Syncing wholesale products to brand knowledge...
+⚠️ Product sync temporarily disabled until credentials method is available
+📚 Found 9 brand knowledge entries
+🧠 Calling Gemini AI for wholesale manager suggestions...
+✅ Generated 3 AI suggestions for VK user -205253331 (contacts allowed)

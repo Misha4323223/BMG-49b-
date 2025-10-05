@@ -1,0 +1,83 @@
+ee.js с 3D-моделью головы (GLTF/OBJ) + кастомным shader material.
+
+✨ Как реализовать
+
+3D-модель головы
+
+Можно взять бесплатную модель из Sketchfab
+ или cgtrader
+.
+
+Формат: .glb или .gltf.
+
+Shader с эффектом голограммы
+Используем:
+
+Горизонтальные линии (через sin / fract в шейдере).
+
+Эмиссия (свечение).
+
+Цветовые переходы (неон).
+
+🧑‍💻 Пример кода HologramHead.tsx
+import React, { Suspense } from "react";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, useGLTF } from "@react-three/drei";
+import * as THREE from "three";
+
+function HologramMaterial() {
+  return new THREE.ShaderMaterial({
+    transparent: true,
+    side: THREE.DoubleSide,
+    uniforms: {
+      time: { value: 0 },
+      color: { value: new THREE.Color(0x00ffff) },
+    },
+    vertexShader: `
+      varying vec3 vPos;
+      void main() {
+        vPos = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform float time;
+      uniform vec3 color;
+      varying vec3 vPos;
+
+      void main() {
+        float stripes = abs(sin(vPos.y * 10.0 + time * 2.0));
+        float intensity = smoothstep(0.4, 0.9, stripes);
+        vec3 glow = color * intensity;
+        gl_FragColor = vec4(glow, 0.9);
+      }
+    `
+  });
+}
+
+function HeadModel() {
+  const { scene } = useGLTF("/models/head.glb"); // <-- нужна твоя модель головы
+  scene.traverse((child: any) => {
+    if (child.isMesh) {
+      child.material = HologramMaterial();
+    }
+  });
+  return <primitive object={scene} scale={2} />;
+}
+
+export default function HologramHead() {
+  return (
+    <div className="w-full h-[600px] bg-black">
+      <Canvas camera={{ position: [0, 0, 4] }}>
+        <ambientLight intensity={0.3} />
+        <pointLight position={[5, 5, 5]} intensity={1.2} color="#00ffff" />
+
+        <Suspense fallback={null}>
+          <HeadModel />
+        </Suspense>
+
+        <OrbitControls autoRotate autoRotateSpeed={1.5} enableZoom={false} />
+      </Canvas>
+    </div>
+  );
+}

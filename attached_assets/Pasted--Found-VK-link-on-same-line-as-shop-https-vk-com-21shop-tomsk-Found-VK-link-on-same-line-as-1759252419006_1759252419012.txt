@@ -1,0 +1,38 @@
+
+🔗 Found VK link on same line as shop: https://vk.com/21shop_tomsk
+🔗 Found VK link on same line as shop: https://vk.com/brand_house
+🔗 Found VK link on same line as shop: https://vk.com/sever_shop_nn
+🔗 Found VK link on same line as shop: https://vk.com/community_shop
+🔗 Found VK link on same line as shop: https://vk.com/kraybrand
+🔗 Found VK link on same line as shop: https://vk.com/streetoskol
+🔗 Found VK link on same line as shop: https://vk.com/red
+🔗 Found VK link on same line as shop: https://vk.com/sevensix
+🔗 Found VK link on same line as shop: https://vk.com/pickandroll_ru
+🔗 Found VK link on same line as shop: https://vk.com/kolyazrb
+🔗 Found VK link on same line as shop: https://vk.com/coolshop2015
+🔗 Using single VK link as fallback: https://vk.com/oldschool_pu
+🔗 Using single VK link as fallback: https://vk.com/tvoianon_bot
+🔗 Found VK link on same line as shop: https://vk.com/positive_nmsk
+🔗 Using single VK link as fallback: https://vk.com/positive_nmsk
+📨 WebSocket message received: user_status 
+Object {type: "user_status", data: {…}}
+👤 User status update: 
+Object {userId: "d94a646e-7935-45f1-a3cf-3323e4e9513d", isOnline: false}
+📨 WebSocket message received: user_status 
+Object {type: "user_status", data: {…}}
+👤 User status update: 
+Object {userId: "fca49b45-0935-4fa9-8476-58038564efd7", isOnline: true}
+📨 WebSocket message received: user_status 
+Object {type: "user_status", data: {…}}
+👤 User status update: 
+Object {userId: "6be92be2-9311-4a2d-a579-f435dc0ca001", isOnline: false}
+🎤 Requesting microphone access...
+✅ Microphone access granted
+🔴 Recording started with auto-silence detection
+🔇 Silence detected, starting timer... RMS: 0.0000
+🔊 Sound detected, resetting silence timer. RMS: 0.0206
+🔇 Silence detected, starting timer... RMS: 0.0143
+✅ Silence threshold reached (2057ms), auto-stopping... RMS: 0.0010
+✅ Silence threshold reached (2174ms), auto-stopping... RMS: 0.0002
+✅ Silence threshold reached (2287ms), auto-stopping... RMS: 0.0002
+✅ Silence threshold reached (3610ms),

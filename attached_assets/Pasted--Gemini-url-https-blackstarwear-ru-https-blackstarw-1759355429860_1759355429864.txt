@@ -1,0 +1,95 @@
+🔍 Поиск информации о компании через Gemini: {
+  url: 'https://blackstarwear.ru/](https://blackstarwear.ru/)',
+  companyName: '**Black Star Wear**',
+  userId: 'fca49b45-0935-4fa9-8476-58038564efd7'
+}
+🔍 Ищем информацию о компании: **Black Star Wear** (https://blackstarwear.ru/](https://blackstarwear.ru/))
+🔍 Выполняю Long Poll запрос...
+📄 Ответ Gemini: ```json
+{
+  "name": "Black Star Wear",
+  "description": "Российский street-wear бренд, основанный в 2010 году в рамках музыкального лейбла Black Star. Предлагает стритвир-одежду для мужчин, женщин, по
+✅ Информация о компании получена: {
+  name: 'Black Star Wear',
+  hasEmail: true,
+  hasPhone: true,
+  hasVk: true
+}
+✅ Информация найдена через Gemini: {
+  name: 'Black Star Wear',
+  description: 'Российский street-wear бренд, основанный в 2010 году в рамках музыкального лейбла Black Star. Предлагает стритвир-одежду для мужчин, женщин, подростков и детей.',
+  email: 'shop@blackstarshop.ru, support@blackstarshop.ru',
+  phone: '8 800 555 89 13, 8 (495) 150 54 13, +7 (800) 555-89-13',
+  vkLink: 'https://vk.com/blackstarwear',
+  website: 'https://blackstarwear.ru/',
+  address: null
+}
+❌ Ошибка поиска информации о компании: TypeError: value.map is not a function
+    at PgArray.mapToDriverValue (/home/runner/workspace/node_modules/src/pg-core/columns/common.ts:343:19)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:223:69)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:170:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:174:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:124:23)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at SQL.toQuery (/home/runner/workspace/node_modules/src/sql/sql.ts:123:17)
+    at PgDialect.sqlToQuery (/home/runner/workspace/node_modules/src/pg-core/dialect.ts:591:14)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:405:19)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise._prepare (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:400:17)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:422:16)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise.execute (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:421:17)
+    at QueryPromise.then (/home/runner/workspace/node_modules/src/query-promise.ts:31:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+9:49:38 PM [express] POST /api/clients/parse-web 500 in 4783ms :: {"error":"Failed to search company…
+🔍 Поиск информации о компании через Gemini: {
+  url: 'https://www.boardshop1.ru/](https://www.boardshop1.ru/)',
+  companyName: '**Boardshop №1**',
+  userId: 'fca49b45-0935-4fa9-8476-58038564efd7'
+}
+🔍 Ищем информацию о компании: **Boardshop №1** (https://www.boardshop1.ru/](https://www.boardshop1.ru/))
+📄 Ответ Gemini: ```json
+{
+  "name": "Boardshop №1",
+  "description": "Boardshop №1 один из первых бордшопов в Санкт-Петербурге, основан в 2003 году. Также есть магазин в Ставрополе.",
+  "email": "info@бордшоп1.рф (Ст
+✅ Информация о компании получена: { name: 'Boardshop №1', hasEmail: true, hasPhone: true, hasVk: true }
+✅ Информация найдена через Gemini: {
+  name: 'Boardshop №1',
+  description: 'Boardshop №1 один из первых бордшопов в Санкт-Петербурге, основан в 2003 году. Также есть магазин в Ставрополе.',
+  email: 'info@бордшоп1.рф (Ставрополь); admin@бордшоп1.рф (Ставрополь)',
+  phone: '+7 800 775-32-52 (Санкт-Петербург); +7 962 028-44-11 (Ставрополь); +7 962 440-59-99 (Ставрополь)',
+  vkLink: 'https://vk.com/boardshop_number1',
+  website: 'https://www.boardshop-1.ru/; https://бордшоп1.рф (Ставрополь)',
+  address: 'Санкт-Петербург, ул. Савушкина, 141, ТК Меркурий, 2 этаж, павильон 2-509; Санкт-Петербург, Пушкинская ул., 14; Ставрополь, ул. Дзержинского, 131а, ТЦ Нестеров, 3 этаж'
+}
+❌ Ошибка поиска информации о компании: TypeError: value.map is not a function
+    at PgArray.mapToDriverValue (/home/runner/workspace/node_modules/src/pg-core/columns/common.ts:343:19)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:223:69)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:170:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:174:17)
+    at Array.map (<anonymous>)
+    at SQL.buildQueryFromSourceParams (/home/runner/workspace/node_modules/src/sql/sql.ts:148:30)
+    at <anonymous> (/home/runner/workspace/node_modules/src/sql/sql.ts:124:23)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at SQL.toQuery (/home/runner/workspace/node_modules/src/sql/sql.ts:123:17)
+    at PgDialect.sqlToQuery (/home/runner/workspace/node_modules/src/pg-core/dialect.ts:591:14)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:405:19)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise._prepare (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:400:17)
+    at <anonymous> (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:422:16)
+    at Object.startActiveSpan (/home/runner/workspace/node_modules/src/tracing.ts:27:11)
+    at QueryPromise.execute (/home/runner/workspace/node_modules/src/pg-core/query-builders/insert.ts:421:17)
+    at QueryPromise.then (/home/runner/workspace/node_modules/src/query-promise.ts:31:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+9:49:52 PM [express] POST /api/clients/parse-web 500 in 5621ms :: {"error":"Failed to search company…

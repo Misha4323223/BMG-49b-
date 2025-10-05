@@ -1,0 +1,28 @@
+❌ WooCommerce API ошибка 401: {"code":"woocommerce_rest_cannot_view","message":"\u0412\u044b \u043d\u0435 \u043c\u043e\u0436\u0435\u0442\u0435 \u043f\u0440\u043e\u0441\u043c\u0430\u0442\u0440\u0438\u0432\u0430\u0442\u044c \u0441\u043f\u0438\u0441\u043e\u043a \u0440\u0435\u0441\u0443\u0440\u0441\u043e\u0432.","data":{"status":401}}
+❌ Ошибка WooCommerce API запроса: Error: WooCommerce API error 401: Unauthorized
+    at WooCommerceAPIService.makeRequest (/home/runner/workspace/server/services/WooCommerceAPIService.ts:171:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async WooCommerceAPIService.getProducts (/home/runner/workspace/server/services/WooCommerceAPIService.ts:202:12)
+    at async WooCommerceAPIService.testConnection (/home/runner/workspace/server/services/WooCommerceAPIService.ts:473:24)
+    at async WholesaleAnalysisService.testConnection (/home/runner/workspace/server/services/WholesaleAnalysisService.ts:103:26)
+    at async Function.create (/home/runner/workspace/server/services/WholesaleAnalysisService.ts:68:27)
+    at async performProductSearch (/home/runner/workspace/server/routes.ts:9959:32)
+    at async handleWholesiteCommands (/home/runner/workspace/server/routes.ts:9715:9)
+    at async callWholesaleAI (/home/runner/workspace/server/routes.ts:12363:40)
+    at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:759:15)
+❌ Ошибка подключения к WooCommerce API: API запрос failed: WooCommerce API error 401: Unauthorized
+❌ WholesaleAnalysisService: Не удалось подключиться к WooCommerce API
+❌ Ошибка поиска товаров: Error: Не удалось подключиться к оптовому сайту
+    at performProductSearch (/home/runner/workspace/server/routes.ts:10012:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async handleWholesiteCommands (/home/runner/workspace/server/routes.ts:9715:9)
+    at async callWholesaleAI (/home/runner/workspace/server/routes.ts:12363:40)
+    at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:759:15)
+🔍 Выполняю Long Poll запрос...
+^C📡 Получен SIGINT, остановка VK Long Poll...
+🛑 Остановка VK Long Poll сервиса...
+🛑 VK Long Poll сервис остановлен
+🚀 VK Long Poll сервис успешно запущен!
+❌ Ошибка автоматического запуска VK Long Poll (попытка 1): Error: VK Long Poll не активен после запуска
+    at initVKLongPollWithRetry (/home/runner/workspace/server/routes.ts:19415:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)

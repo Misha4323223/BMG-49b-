@@ -1,0 +1,20 @@
+❌ WooCommerce API ошибка 401: {"code":"woocommerce_rest_authentication_error","message":"\u0421\u0435\u043a\u0440\u0435\u0442\u043d\u044b\u0439 \u043a\u043e\u0434 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u0442\u0435\u043b\u044f \u043d\u0435\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0442\u0435\u043b\u0435\u043d.","data":{"status":401}}
+❌ Ошибка WooCommerce API запроса: Error: WooCommerce API error 401: Unauthorized
+    at WooCommerceAPIService.makeRequest (/home/runner/workspace/server/services/WooCommerceAPIService.ts:164:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async WooCommerceAPIService.getProducts (/home/runner/workspace/server/services/WooCommerceAPIService.ts:195:12)
+    at async WooCommerceAPIService.testConnection (/home/runner/workspace/server/services/WooCommerceAPIService.ts:466:24)
+    at async WholesaleAnalysisService.testConnection (/home/runner/workspace/server/services/WholesaleAnalysisService.ts:103:26)
+    at async Function.create (/home/runner/workspace/server/services/WholesaleAnalysisService.ts:68:27)
+    at async performProductSearch (/home/runner/workspace/server/routes.ts:9959:32)
+    at async handleWholesiteCommands (/home/runner/workspace/server/routes.ts:9715:9)
+    at async callWholesaleAI (/home/runner/workspace/server/routes.ts:12363:40)
+    at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:759:15)
+❌ Ошибка подключения к WooCommerce API: API запрос failed: WooCommerce API error 401: Unauthorized
+❌ WholesaleAnalysisService: Не удалось подключиться к WooCommerce API
+❌ Ошибка поиска товаров: Error: Не удалось подключиться к оптовому сайту
+    at performProductSearch (/home/runner/workspace/server/routes.ts:10012:15)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async handleWholesiteCommands (/home/runner/workspace/server/routes.ts:9715:9)
+    at async callWholesaleAI (/home/runner/workspace/server/routes.ts:12363:40)
+    at async Immediate.aiResponseFunction (/home/runner/workspace/server/routes.ts:759:15)

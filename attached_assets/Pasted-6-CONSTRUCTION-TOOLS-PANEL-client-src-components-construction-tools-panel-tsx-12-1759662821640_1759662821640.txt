@@ -1,0 +1,147 @@
+6. CONSTRUCTION TOOLS PANEL
+
+    Файл: client/src/components/construction-tools-panel.tsx (строки 120-281)
+
+    Проблемы:
+
+    <div className="grid grid-cols-2 gap-2">
+      <Select /> // Размер
+      <Select /> // Ткань
+    </div>
+
+        grid-cols-2 может быть узким на маленьких экранах
+        Select выпадающие списки могут обрезаться
+
+    Решение:
+
+        На мобильных: grid-cols-1 (вертикальная компоновка)
+        Увеличить минимальную высоту Select
+        Проверить, что выпадающие списки не обрезаются
+
+    📋 ДЕТАЛЬНЫЙ ПЛАН ИЗМЕНЕНИЙ
+    ЭТАП 1: WHOLESALE NAVIGATION TABS
+
+    Где: client/src/components/chat/sidebar.tsx:244-261
+
+    Изменения:
+
+    // БЫЛО:
+    <TabsList className="grid w-full grid-cols-4 bg-black/50 border border-orange-500/30">
+
+    // СТАНЕТ:
+    <TabsList className={cn(
+      "w-full bg-black/50 border border-orange-500/30",
+      isMobile 
+        ? "flex overflow-x-auto scrollbar-hide" 
+        : "grid grid-cols-4"
+    )}>
+
+    + На мобильных:
+
+        Скрыть текст табов, оставить только иконки
+        Добавить тултипы для понимания
+        Каждый таб: min-w-[60px] для удобного нажатия
+
+    ЭТАП 2: WHOLESALE CLIENTS CARDS
+
+    Где: client/src/components/chat/wholesale-clients.tsx:463-577
+
+    Изменения:
+
+        Обернуть лишние детали в {!isMobile && (...)}
+        На мобильных показывать только:
+            Номер + иконка типа бизнеса
+            Название компании
+            Статус (badge)
+            Кнопка удаления
+        Email/Website/Регион скрыть, показывать в модалке
+
+    ЭТАП 3: VK MONITORING PANEL
+
+    Где: client/src/components/chat/vk-monitoring.tsx:293-406
+
+    Изменения:
+
+        Settings панель обернуть в Accordion на мобильных
+        Input для токена на всю ширину: className="w-full"
+        Кнопка "Удалить все сообщения" в отдельную секцию
+
+    ЭТАП 4: CREATE CLIENT FORM
+
+    Где: client/src/components/chat/wholesale-clients.tsx:283-388
+
+    Новый подход:
+
+        Создать компонент CreateClientWizard с тремя шагами
+        Условный рендеринг:
+
+        {isMobile ? (
+          <CreateClientWizard />
+        ) : (
+          <CreateClientFormRegular />
+        )}
+
+    ЭТАП 5: CLIENT DETAIL MODAL
+
+    Где: client/src/components/chat/client-detail-modal.tsx:212
+
+    Изменения:
+
+    // БЫЛО:
+    <DialogContent className="max-w-2xl bg-black/95 border-orange-500/30 max-h-[80vh] overflow-y-auto">
+
+    // СТАНЕТ:
+    <DialogContent className={cn(
+      "bg-black/95 border-orange-500/30",
+      isMobile 
+        ? "w-full h-full max-w-full max-h-full rounded-none" 
+        : "max-w-2xl max-h-[80vh] overflow-y-auto"
+    )}>
+
+    + Sticky footer с кнопками:
+
+    <div className={cn(
+      "flex flex-wrap gap-3 pt-2",
+      isMobile && "sticky bottom-0 bg-black/95 p-4 border-t border-orange-500/30"
+    )}>
+
+    ЭТАП 6: CONSTRUCTION TOOLS
+
+    Где: client/src/components/construction-tools-panel.tsx:146-174
+
+    Изменения:
+
+    // БЫЛО:
+    <div className="grid grid-cols-2 gap-2">
+
+    // СТАНЕТ:
+    <div className={cn(
+      "gap-2",
+      isMobile ? "flex flex-col" : "grid grid-cols-2"
+    )}>
+
+    🎯 КОМПОНЕНТЫ, КОТОРЫЕ НУЖНО СОЗДАТЬ
+
+        CreateClientWizard.tsx - многошаговая форма для мобильных
+        CompactClientCard.tsx - упрощенная карточка клиента
+        MobileTabNavigation.tsx - горизонтальный скролл для табов
+        FullscreenModal.tsx - полноэкранная модалка для мобильных
+
+    📊 ПРИОРИТЕТЫ
+    🔴 Высокий приоритет:
+
+        Wholesale tabs навигация (4 вкладки)
+        Client Detail Modal (полноэкранный режим)
+        Create Client Form (wizard)
+
+    🟡 Средний приоритет:
+
+        Wholesale Clients Cards (компактный вид)
+        VK Settings Panel (аккордеон)
+        Construction Tools (вертикальная компоновка)
+
+    🟢 Низкий приоритет:
+
+        Оптимизация производительности
+        Haptic feedback
+        Swipe жесты
